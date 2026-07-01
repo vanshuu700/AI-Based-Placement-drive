@@ -110,10 +110,10 @@ export default function Footer() {
               </span>
               <div className="inline-flex items-center gap-3 p-2.5 bg-white/5 rounded-xl border border-white/5">
                 <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-violet-500 to-fuchsia-500 flex items-center justify-center font-bold text-xs text-white">
-                  AM
+                  VA
                 </div>
                 <div>
-                  <h4 className="text-xs font-semibold text-white">Appala Manohar</h4>
+                  <h4 className="text-xs font-semibold text-white">Vansh Agarwal</h4>
                   <p className="text-[10px] text-gray-400">Lead Full-Stack & ML Developer</p>
                 </div>
               </div>
