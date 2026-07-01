@@ -35,7 +35,7 @@ export default function Reports({ student }) {
   };
 
   const handleDownloadPDF = () => {
-    window.location.href = `http://localhost:8000/api/pdf-report/${student.register_no}`;
+    window.location.href = `https://ai-based-placement-drive.onrender.com/api/pdf-report/${student.register_no}`;
   };
 
   const isPlaced = student.placed === 1;

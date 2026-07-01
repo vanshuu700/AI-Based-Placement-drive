@@ -46,7 +46,7 @@ export default function LoginPage({ onLogin }) {
 
     try {
       setLoadingStep("Verifying credentials with database records...");
-      const response = await fetch("http://localhost:8000/api/login", {
+      const response = await fetch("https://ai-based-placement-drive.onrender.com/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -72,7 +72,7 @@ export default function LoginPage({ onLogin }) {
       // Real network/connection failure - surface it instead of faking a session
       console.error("Login request failed:", err);
       setIsLoading(false);
-      setError("Could not reach the server. Make sure the backend is running at http://localhost:8000 and try again.");
+      setError("Could not reach the server. Make sure the backend is running at https://ai-based-placement-drive.onrender.com and try again.");
     }
   };
 
@@ -90,7 +90,7 @@ export default function LoginPage({ onLogin }) {
     setLoadingStep("Generating secure OTP verification key...");
 
     try {
-      const response = await fetch("http://localhost:8000/api/forgot-password", {
+      const response = await fetch("https://ai-based-placement-drive.onrender.com/api/forgot-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: resetEmail.trim() })
@@ -112,7 +112,7 @@ export default function LoginPage({ onLogin }) {
     } catch (err) {
       console.error("Forgot-password request failed:", err);
       setIsLoading(false);
-      setError("Could not reach the server. Make sure the backend is running at http://localhost:8000 and try again.");
+      setError("Could not reach the server. Make sure the backend is running at https://ai-based-placement-drive.onrender.com and try again.");
     }
   };
 
@@ -144,7 +144,7 @@ export default function LoginPage({ onLogin }) {
     setLoadingStep("Resetting your password...");
 
     try {
-      const response = await fetch("http://localhost:8000/api/reset-password", {
+      const response = await fetch("https://ai-based-placement-drive.onrender.com/api/reset-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -172,7 +172,7 @@ export default function LoginPage({ onLogin }) {
     } catch (err) {
       console.error("Reset-password request failed:", err);
       setIsLoading(false);
-      setError("Could not reach the server. Make sure the backend is running at http://localhost:8000 and try again.");
+      setError("Could not reach the server. Make sure the backend is running at https://ai-based-placement-drive.onrender.com and try again.");
     }
   };
 

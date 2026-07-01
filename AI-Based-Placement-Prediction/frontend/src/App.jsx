@@ -72,7 +72,7 @@ export default function App() {
   const fetchStudentProfile = async (regNo) => {
     if (!regNo) return;
     try {
-      const res = await fetch(`http://localhost:8000/api/students/${regNo}`);
+      const res = await fetch(`https://ai-based-placement-drive.onrender.com/api/students/${regNo}`);
       if (res.ok) {
         const data = await res.json();
         setActiveStudent(data);
@@ -93,7 +93,7 @@ export default function App() {
       
       if (savedToken && savedUser) {
         try {
-          const res = await fetch("http://localhost:8000/api/verify-token", {
+          const res = await fetch("https://ai-based-placement-drive.onrender.com/api/verify-token", {
             headers: { "Authorization": `Bearer ${savedToken}` }
           });
           
@@ -149,7 +149,7 @@ export default function App() {
 
   const handleSearchStudent = async (regNo) => {
     try {
-      const res = await fetch(`http://localhost:8000/api/students/${regNo}`);
+      const res = await fetch(`https://ai-based-placement-drive.onrender.com/api/students/${regNo}`);
       if (!res.ok) {
         alert("Student profile not found. Please verify the registration number or submit the prediction form.");
         return;
@@ -165,7 +165,7 @@ export default function App() {
   const handleSelectStudent = async (student) => {
     if (!student) return;
     try {
-      const res = await fetch(`http://localhost:8000/api/students/${student.register_no}`);
+      const res = await fetch(`https://ai-based-placement-drive.onrender.com/api/students/${student.register_no}`);
       if (res.ok) {
         const fullStudent = await res.json();
         setActiveStudent(fullStudent);

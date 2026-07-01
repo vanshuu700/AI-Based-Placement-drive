@@ -67,7 +67,7 @@ export default function ResumeAnalyzer({ student, onResumeAnalyzeSuccess }) {
     formData.append("file", file);
 
     try {
-      const response = await fetch("http://localhost:8000/api/analyze-resume", {
+      const response = await fetch("https://ai-based-placement-drive.onrender.com/api/analyze-resume", {
         method: "POST",
         body: formData,
       });

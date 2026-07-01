@@ -37,7 +37,7 @@ export default function AdminDashboard({ onSelectStudent }) {
   const fetchAdminData = async () => {
     setLoading(true);
     try {
-      const analyticRes = await fetch("http://localhost:8000/api/analytics");
+      const analyticRes = await fetch("https://ai-based-placement-drive.onrender.com/api/analytics");
       if (analyticRes.ok) {
         const aData = await analyticRes.json();
         setAnalytics(aData);
@@ -45,7 +45,7 @@ export default function AdminDashboard({ onSelectStudent }) {
         setSelectedModel(best);
       }
       
-      const studentRes = await fetch("http://localhost:8000/api/students");
+      const studentRes = await fetch("https://ai-based-placement-drive.onrender.com/api/students");
       if (studentRes.ok) {
         const sData = await studentRes.json();
         setStudents(sData);
@@ -66,7 +66,7 @@ export default function AdminDashboard({ onSelectStudent }) {
     if (!confirm) return;
 
     try {
-      const res = await fetch(`http://localhost:8000/api/students/${regNo}`, {
+      const res = await fetch(`https://ai-based-placement-drive.onrender.com/api/students/${regNo}`, {
         method: "DELETE"
       });
       if (res.ok) {

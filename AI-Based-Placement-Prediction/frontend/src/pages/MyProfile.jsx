@@ -105,7 +105,7 @@ export default function MyProfile({ user, token, onUpdateUser }) {
     }
 
     try {
-      const response = await fetch("http://localhost:8000/api/profile", {
+      const response = await fetch("https://ai-based-placement-drive.onrender.com/api/profile", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

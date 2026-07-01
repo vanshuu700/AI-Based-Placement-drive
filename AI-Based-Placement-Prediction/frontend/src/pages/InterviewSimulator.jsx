@@ -166,7 +166,7 @@ export default function InterviewSimulator({ student, onInterviewSuccess }) {
     setErrorMsg("");
     try {
       const savedKey = localStorage.getItem("gemini_api_key") || "";
-      const res = await fetch("http://localhost:8000/api/interview/questions", {
+      const res = await fetch("https://ai-based-placement-drive.onrender.com/api/interview/questions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -249,7 +249,7 @@ export default function InterviewSimulator({ student, onInterviewSuccess }) {
     setStage("loading_eval");
     try {
       const savedKey = localStorage.getItem("gemini_api_key") || "";
-      const res = await fetch("http://localhost:8000/api/interview/evaluate", {
+      const res = await fetch("https://ai-based-placement-drive.onrender.com/api/interview/evaluate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -265,7 +265,7 @@ export default function InterviewSimulator({ student, onInterviewSuccess }) {
       setEvaluation(data);
       
       // Re-fetch student to trigger App.jsx update (updates placement probability etc.)
-      const studentRes = await fetch(`http://localhost:8000/api/students/${student.register_no}`);
+      const studentRes = await fetch(`https://ai-based-placement-drive.onrender.com/api/students/${student.register_no}`);
       if (studentRes.ok) {
         const updatedStudent = await studentRes.json();
         onInterviewSuccess(updatedStudent);

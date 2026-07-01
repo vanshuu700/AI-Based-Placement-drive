@@ -22,7 +22,7 @@ export default function StudentRanking({ onSelectStudent }) {
   const fetchStudents = async () => {
     setLoading(true);
     try {
-      let url = "http://localhost:8000/api/students";
+      let url = "https://ai-based-placement-drive.onrender.com/api/students";
       const params = [];
       if (search.trim()) params.push(`search=${encodeURIComponent(search.trim())}`);
       if (department !== "All") params.push(`dept=${encodeURIComponent(department)}`);
@@ -76,7 +76,7 @@ export default function StudentRanking({ onSelectStudent }) {
             if (confirm) {
               setLoading(true);
               try {
-                const res = await fetch("http://localhost:8000/api/seed-db");
+                const res = await fetch("https://ai-based-placement-drive.onrender.com/api/seed-db");
                 if (res.ok) {
                   alert("Database seeded successfully!");
                   fetchStudents();

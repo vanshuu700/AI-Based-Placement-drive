@@ -136,7 +136,7 @@ export default function RegisterPage() {
 
     try {
       setLoadingStep("Registering new student profile account...");
-      const response = await fetch("http://localhost:8000/api/register", {
+      const response = await fetch("https://ai-based-placement-drive.onrender.com/api/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -157,7 +157,7 @@ export default function RegisterPage() {
       // Real network/connection failure - surface it instead of faking success
       console.error("Registration request failed:", err);
       setApiError(
-        "Could not reach the server. Make sure the backend is running at http://localhost:8000 and try again."
+        "Could not reach the server. Make sure the backend is running at https://ai-based-placement-drive.onrender.com and try again."
       );
       setIsLoading(false);
     }
